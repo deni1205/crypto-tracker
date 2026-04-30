@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CryptoPulse — Real-time Crypto Price Tracker</title>
+  <meta name="description" content="Dashboard pelacak harga cryptocurrency real-time dengan grafik dan pencarian." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%88%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">📈</span>
+      <h1>CryptoPulse</h1>
+    </div>
+    <div class="controls">
+      <input id="search" type="search" placeholder="Cari coin (BTC, Ethereum...)" aria-label="Cari coin" />
+      <select id="currency" aria-label="Mata uang">
+        <option value="usd">USD</option>
+        <option value="idr">IDR</option>
+        <option value="eur">EUR</option>
+        <option value="jpy">JPY</option>
+      </select>
+      <button id="refresh" title="Refresh data">↻</button>
+      <button id="theme-toggle" title="Toggle tema">🌙</button>
+    </div>
+  </header>
+
+  <section class="market-summary" id="market-summary">
+    <div class="summary-card"><span>Total Market Cap</span><strong id="total-mc">—</strong></div>
+    <div class="summary-card"><span>24h Volume</span><strong id="total-vol">—</strong></div>
+    <div class="summary-card"><span>BTC Dominance</span><strong id="btc-dom">—</strong></div>
+    <div class="summary-card"><span>Active Coins</span><strong id="active-coins">—</strong></div>
+  </section>
+
+  <main>
+    <div class="table-wrap">
+      <table class="coins-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Coin</th>
+            <th class="num">Harga</th>
+            <th class="num">1h</th>
+            <th class="num">24h</th>
+            <th class="num">7h</th>
+            <th class="num hide-sm">Market Cap</th>
+            <th class="num hide-sm">Volume 24h</th>
+            <th class="num hide-md">7d Chart</th>
+          </tr>
+        </thead>
+        <tbody id="coins-body">
+          <tr><td colspan="9" class="loading">Memuat data…</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div id="status" class="status"></div>
+  </main>
+
+  <!-- Modal grafik detail -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close" aria-label="Tutup">✕</button>
+      <div class="modal-header">
+        <img id="modal-img" alt="" />
+        <div>
+          <h2 id="modal-name">—</h2>
+          <p id="modal-price">—</p>
+        </div>
+      </div>
+      <div class="modal-ranges">
+        <button data-days="1" class="range-btn active">24h</button>
+        <button data-days="7" class="range-btn">7d</button>
+        <button data-days="30" class="range-btn">30d</button>
+        <button data-days="90" class="range-btn">90d</button>
+        <button data-days="365" class="range-btn">1y</button>
+      </div>
+      <div class="chart-box"><canvas id="detail-chart"></canvas></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Data dari <a href="https://www.coingecko.com/" target="_blank" rel="noopener">CoinGecko API</a> · Dibuat dengan ❤️ · <a id="repo-link" href="#" target="_blank" rel="noopener">Source on GitHub</a></p>
+  </footer>
+</body>
+</html>
